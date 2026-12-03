@@ -1,0 +1,17 @@
+.git
+.env
+.env.backup
+.env.production
+.postman
+postman
+node_modules
+Documentacion
+docs
+tests
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+*.zip
+serve.bat
+database/wasmer_import.sql

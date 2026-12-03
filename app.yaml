@@ -1,0 +1,32 @@
+kind: wasmer.io/App.v0
+name: la-parrilla
+owner: camilongos
+package: .
+debug: false
+cli_args:
+  - "-t"
+  - "/app/public"
+  - "-S"
+  - "localhost:8080"
+env:
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_NAME: "La Parrilla"
+  APP_LOCALE: es
+  DB_CONNECTION: mysql
+  SESSION_DRIVER: cookie
+  CACHE_STORE: array
+  QUEUE_CONNECTION: sync
+  LOG_CHANNEL: stderr
+  VIEW_COMPILED_PATH: /tmp
+scaling:
+  mode: single_concurrency
+locality:
+  regions:
+    - fr-roub1
+capabilities:
+  database:
+    engine: mysql
+  cdn_cache:
+    enabled: false
+app_id: da_2J7IAtxUvgqB

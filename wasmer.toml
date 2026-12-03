@@ -1,0 +1,27 @@
+[package]
+name = "camilongos/la-parrilla"
+version = "0.1.0"
+description = "La Parrilla - Sistema de Pedidos y API REST (Laravel)"
+
+[dependencies]
+"php/php" = "=8.3.4"
+
+[fs]
+"/app/app" = "app"
+"/app/bootstrap" = "bootstrap"
+"/app/config" = "config"
+"/app/database" = "database"
+"/app/public" = "public"
+"/app/resources" = "resources"
+"/app/routes" = "routes"
+"/app/storage" = "storage"
+"/app/vendor" = "vendor"
+"/config" = "config"
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+[command.annotations.wasi]
+main-args = ["-t", "/app/public", "-S", "localhost:8080"]
+env = ["PHPRC=/config/"]
