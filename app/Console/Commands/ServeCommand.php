@@ -8,6 +8,8 @@ use Symfony\Component\Process\Process;
 class ServeCommand extends BaseServeCommand
 {
     protected $signature = 'serve {--host=127.0.0.1} {--port=8000} {--tries=10} {--no-reload}';
+
+    protected ?Process $viteProcess = null;
     
     public function handle()
     {
@@ -75,12 +77,9 @@ class ServeCommand extends BaseServeCommand
         
         $this->info('🚀 Iniciando Vite...');
         
-        // Iniciar Vite en segundo plano usando start en Windows
-        if (PHP_OS_FAMILY === 'Windows') {
-            pclose(popen('start /B npm run dev', 'r'));
-        } else {
-            pclose(popen('npm run dev > /dev/null 2>&1 &', 'r'));
-        }
+        $this->viteProcess = new Process(['npm', 'run', 'dev'], base_path());
+        $this->viteProcess->setTimeout(null);
+        $this->viteProcess->start();
         
         sleep(2); // Esperar un poco para que Vite inicie
         
